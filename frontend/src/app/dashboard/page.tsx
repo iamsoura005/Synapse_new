@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Plus, Users, Play } from "lucide-react";
 import api from "@/lib/api";
 
-type Agent = { id: number, user_id: number, personality: any };
+type Agent = { id: number, user_id: number, personality: { name: string; budget: number; [key: string]: unknown } };
 
 export default function Dashboard() {
   const router = useRouter();

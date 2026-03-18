@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useNegotiationPolling } from '@/hooks/usePolling';
 import { motion } from 'framer-motion';
-import { CheckCircle2, XCircle, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense } from 'react';
 
@@ -30,10 +30,10 @@ function NegotiateContent() {
     <div className="max-w-4xl mx-auto px-4 py-12">
       <div className="flex justify-between items-center mb-10">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 mb-2">Negotiation #{data.id}</h1>
-          <p className="text-neutral-500">Intent: "{data.intent}"</p>
+          <h1 className="text-3xl font-bold tracking-tight text-neutral-900 mb-2">Negotiation #{(data as any).id}</h1>
+          <p className="text-neutral-500">Intent: &quot;{(data as any).intent}&quot;</p>
         </div>
-        <StatusBadge status={data.status} />
+        <StatusBadge status={(data as any).status as string} />
       </div>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -49,8 +49,9 @@ function NegotiateContent() {
           </div>
           
           <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-neutral-50">
-            {data.rounds?.map((round: any, i: number) => {
-              const isA = round.agent_id === data.agent_a_id;
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            {(data as any).rounds?.map((round: any, i: number) => {
+              const isA = round.agent_id === (data as any).agent_a_id;
               return (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -91,7 +92,7 @@ function NegotiateContent() {
         <div className="space-y-6">
           <div className="bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm relative overflow-hidden">
              
-             {data.status === 'agreed' ? (
+             {(data as any).status === 'agreed' ? (
                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                  <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl" />
                  <h2 className="font-semibold text-lg mb-4 flex items-center gap-2">
@@ -101,26 +102,26 @@ function NegotiateContent() {
                  <div className="space-y-4">
                    <div>
                      <p className="text-sm text-neutral-500">Decision</p>
-                     <p className="font-medium text-lg">{data.result?.decision || "Unknown"}</p>
+                     <p className="font-medium text-lg">{(data as any).result?.decision || "Unknown"}</p>
                    </div>
                    <div className="grid grid-cols-2 gap-4">
                      <div>
                        <p className="text-sm text-neutral-500">Cost Split</p>
-                       <p className="font-medium">₹{data.result?.split?.[0]} / ₹{data.result?.split?.[1]}</p>
+                       <p className="font-medium">₹{(data as any).result?.split?.[0]} / ₹{(data as any).result?.split?.[1]}</p>
                      </div>
                      <div>
                        <p className="text-sm text-neutral-500">Confidence</p>
-                       <p className="font-medium text-emerald-600">{(data.result?.confidence * 100).toFixed(1)}%</p>
+                       <p className="font-medium text-emerald-600">{((data as any).result?.confidence * 100).toFixed(1)}%</p>
                      </div>
                    </div>
                    <div className="pt-4 border-t border-neutral-100">
                      <p className="text-xs font-mono text-neutral-400 break-all bg-neutral-50 p-2 rounded">
-                       Proof: {data.proof_hash}
+                       Proof: {(data as any).proof_hash}
                      </p>
                    </div>
                  </div>
                </motion.div>
-             ) : data.status === 'failed' ? (
+             ) : (data as any).status === 'failed' ? (
                 <div className="text-center py-10">
                    <XCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
                    <h2 className="font-semibold text-lg text-neutral-900">Negotiation Failed</h2>

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import api from '@/lib/api';
 
 export function useNegotiationPolling(negotiationId: number | null) {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<Record<string, unknown> | null>(null);
   const [isPolling, setIsPolling] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,9 +20,9 @@ export function useNegotiationPolling(negotiationId: number | null) {
           clearInterval(interval);
           setIsPolling(false);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         clearInterval(interval);
-        setError(err.message || 'Error polling negotiation status');
+        setError((err as Error).message || 'Error polling negotiation status');
         setIsPolling(false);
       }
     }, 2000); // Poll every 2s
